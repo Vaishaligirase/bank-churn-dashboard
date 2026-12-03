@@ -139,6 +139,13 @@ with tab4:
     fig = px.bar(rsi, x="RSI", y="churn_rate", text="churn_rate",
                  title="Churn rate by Relationship Strength Index (%)")
     st.plotly_chart(fig, use_container_width=True)
+        fig.update_xaxes(type="category")
+    fig2 = px.bar(cross, x="ProductBand", y="churn_rate", color="Status",
+                  barmode="group", text="churn_rate",
+                  title="Churn by products and activity (%)")
+    fig2.update_xaxes(type="category")
+    fig = px.bar(rsi, x="RSI", y="churn_rate", text="churn_rate",
+                 title="Churn rate by Relationship Strength Index (%)")
     st.caption("RSI = active member + has exactly 2 products + "
                "tenure at or above median (score 0 to 3).")
     st.dataframe(churn_table(f, "Sticky"), use_container_width=True)
